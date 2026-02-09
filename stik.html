@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>⚔️ Gameplays de Stik War Legacy</title>
+  <style>
+    /* ✨ Efecto de transición */
+    body {
+      background-color: #fff3e0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    body.fade-in { opacity: 1; }
+
+    h1 {
+      color: #e65100;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    iframe {
+      width: 80%;
+      height: 450px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      margin-top: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      margin-top: 15px;
+    }
+
+    section {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 30px auto;
+      max-width: 800px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    section h2 { color: #e65100; }
+
+    li { margin-bottom: 8px; }
+
+    button {
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: #e65100;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    button:hover { background: #bf360c; }
+  </style>
+
+  <script>
+    // ✨ Animación fade-in al cargar
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+    });
+
+    // ✨ Transición suave al volver al inicio
+    function volverInicio() {
+      document.body.style.opacity = 0;
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 500);
+    }
+  </script>
+</head>
+<body>
+  <h1>⚔️ Gameplays de Stik War Legacy</h1>
+
+  <iframe 
+    src="https://www.youtube.com/embed/videoseries?list=PLT3Q2Ltb5AnGV6cS5t3RlMeFzWUQG7ZlT&autoplay=1"
+    title="Lista de reproducción de Stik War Legacy"
+    allowfullscreen>
+  </iframe>
+
+  <p>¡Mirá mis batallas favoritas de Stik War Legacy! 💥<br>
+  Estrategia, acción y muchos palitos guerreros ⚔️</p>
+
+  <section>
+    <h2>🧠 Consejos y Trucos de Stik War Legacy</h2>
+    <ul>
+      <li>⚒️ Recolectá oro constantemente para mantener tu ejército activo.</li>
+      <li>🧱 Protegé a tus mineros con espadachines en los primeros minutos.</li>
+      <li>🎯 Mejorá los arqueros primero: tienen gran alcance y son baratos.</li>
+      <li>🔥 Usá el modo “Rage” en momentos clave para destruir estatuas rápido.</li>
+      <li>👑 En modo Endless, mantené siempre un equilibrio entre defensa y ataque.</li>
+    </ul>
+  </section>
+
+  <button onclick="volverInicio()">🏠 Volver al inicio</button>
+</body>
+</html>

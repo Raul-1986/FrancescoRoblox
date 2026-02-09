@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>💣 Gameplays de GoreBox</title>
+  <style>
+    /* ✨ Efecto de transición entre páginas */
+    body {
+      background-color: #ffeeee;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    body.fade-in { opacity: 1; }
+
+    h1 {
+      color: #c62828;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    iframe {
+      width: 80%;
+      height: 450px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      margin-top: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      margin-top: 15px;
+    }
+
+    section {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 30px auto;
+      max-width: 800px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    section h2 { color: #c62828; }
+
+    li { margin-bottom: 8px; }
+
+    button {
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: #c62828;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    button:hover { background: #8e0000; }
+  </style>
+
+  <script>
+    // ✨ Animación de entrada suave
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+    });
+
+    // ✨ Animación de salida al volver al inicio
+    function volverInicio() {
+      document.body.style.opacity = 0;
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 500);
+    }
+  </script>
+</head>
+<body>
+  <h1>💣 Gameplays de GoreBox</h1>
+
+  <iframe 
+    src="https://www.youtube.com/embed/videoseries?list=PLGWhI_CPCm0T5iU0KxZ9WlFwBGpoXvVHA&autoplay=1"
+    title="Lista de reproducción de GoreBox" 
+    allowfullscreen>
+  </iframe>
+
+  <p>Explosiones, física realista y caos total 💥<br>
+  ¡Mirá los mejores momentos de mis partidas en GoreBox!</p>
+
+  <section>
+    <h2>🧠 Consejos y Trucos de GoreBox</h2>
+    <ul>
+      <li>💣 Experimentá con diferentes armas para ver sus efectos físicos.</li>
+      <li>🧍 Usá los NPCs para crear tus propias batallas o simulaciones.</li>
+      <li>🏗️ Construí escenarios antes de comenzar el combate: ayuda a practicar puntería.</li>
+      <li>🎮 Probá el modo sandbox para aprender los controles sin presión.</li>
+      <li>⚙️ Ajustá la gravedad y la velocidad para crear efectos espectaculares.</li>
+    </ul>
+  </section>
+
+  <button onclick="volverInicio()">🏠 Volver al inicio</button>
+</body>
+</html>

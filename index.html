@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mi página de Roblox</title>
+  <style>
+    /* ✨ Animación de transición entre páginas */
+    body {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      background-color: #e0f7ff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    body.fade-in { opacity: 1; }
+
+    /* 🟦 Banner deslizable */
+    .banner-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      margin-bottom: 40px;
+    }
+
+    .banner-slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+    }
+
+    .banner-slide.active { opacity: 1; }
+
+    .avatar-wrapper {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: white;
+      border: 6px solid #1e88e5;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .banner-avatar { width: 100%; height: 100%; object-fit: contain; }
+
+    .banner-text h1 {
+      font-size: 2.5em;
+      color: #ff3b3b;
+      text-shadow: 2px 2px 8px #000, -2px -2px 8px #000;
+      margin: 0;
+    }
+    .banner-text h2 {
+      font-weight: normal;
+      text-shadow: 2px 2px 8px #000, -2px -2px 8px #000;
+      margin: 6px 0 0;
+    }
+
+    /* 🟤 Capa oscura */
+    .banner-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 0;
+      border-radius: 15px;
+    }
+    .banner-slide > * { position: relative; z-index: 1; }
+
+    /* 🎮 Juegos favoritos */
+    .juegos {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      padding: 0 10px;
+    }
+    .juego {
+      width: 200px;
+      text-align: center;
+    }
+    .juegos img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      display:block;
+    }
+    .juego p { margin-top: 8px; font-weight: bold; }
+
+    /* 🔹 Secciones adicionales */
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    section h2 { color: #1e88e5; margin-top: 0; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 5px 0; }
+
+    footer {
+      margin-top: 40px;
+      background: #1e88e5;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    /* 🖼️ Carrusel wallpapers */
+    .wall-carousel {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 10px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+    }
+    .wall-carousel img {
+      width: 250px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      cursor: pointer;
+      scroll-snap-align: center;
+      transition: transform 0.3s;
+    }
+    .wall-carousel img:hover { transform: scale(1.05); }
+
+    /* 🌌 Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #000;
+      display:block;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: none;
+      font-size: 30px;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .prev:hover, .next:hover { background: rgba(255,255,255,0.5); }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* small screens */
+    @media (max-width:600px) {
+      .banner-container { height: 300px; }
+      .banner-text h1 { font-size: 1.6em; }
+      .wall-carousel img { width: 200px; height: 120px; }
+      iframe { width: 100%; height: 240px; }
+      .juego { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🟦 BANNER DESLIZABLE -->
+  <div class="banner-container">
+    <div class="banner-slide active" style="background-image:url('https://i.pinimg.com/736x/43/c6/a6/43c6a6e61de19692687b8465958b37e5.jpg');">
+      <div class="avatar-wrapper">
+        <img src="avatar.png" alt="Mi avatar" class="banner-avatar">
+      </div>
+      <div class="banner-text">
+        <h1>Hola soy Francesco</h1>
+        <h2>¡Bienvenidos a mi mundo Roblox! 🎮</h2>
+      </div>
+    </div>
+
+    <div class="banner-slide" style="background-image:url('https://fiverr-res.cloudinary.com/images/q_auto,f_auto/gigs/193891090/original/1bba538ceccd5dad7ca5141f14491062c149a33c/design-the-perfect-roblox-youtube-banner-and-icon.png');">
+      <div class="banner-text">
+        <h1>Mis juegos favoritos</h1>
+        <h2>Roblox, Stik War Legacy y GoreBox 😎</h2>
+      </div>
+    </div>
+
+    <div class="banner-slide" style="background-image:url('https://m.media-amazon.com/images/I/81S828-MkzL._AC_UF1000,1000_QL80_.jpg');">
+      <div class="banner-text">
+        <h1>¡Jugar es crear!</h1>
+        <h2>Programar, construir y divertirse 💻</h2>
+      </div>
+    </div>
+
+    <div class="banner-slide" style="background-image:url('https://wallpapers.com/images/hd/roblox-character-y1fw1m57ar04qkmz.jpg');">
+      <div class="banner-text">
+        <h1>¡Explorá y divertite!</h1>
+        <h2>El mundo Roblox te espera 🌍</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎮 JUEGOS FAVORITOS -->
+  <h2>Mis juegos favoritos</h2>
+  <div class="juegos">
+    <div class="juego">
+      <a href="roblox.html"><img src="roblox.jpg" alt="Juego 1"></a>
+      <p>Roblox</p>
+    </div>
+    <div class="juego">
+      <a href="stik.html"><img src="stic.png" alt="Juego 2"></a>
+      <p>Stik War Legacy</p>
+    </div>
+    <div class="juego">
+      <a href="gore.html"><img src="gore.png" alt="Juego 3"></a>
+      <p>GoreBox</p>
+    </div>
+  </div>
+
+  <!-- 💬 SOBRE MÍ -->
+  <section>
+    <h2>Sobre mí</h2>
+    <p>Me llamo Francesco, tengo 10 años y me encanta jugar Roblox. 
+    Con mi papá aprendí a hacer mi primera página web 💻.</p>
+  </section>
+
+  <!-- 🏆 LOGROS -->
+  <section>
+    <h2>Mis logros 🏆</h2>
+    <ul>
+      <li>✅ Creé mi primera página web Con Mi Papá</li>
+      <li>✅ Aprendí a usar Phoenix Pro</li>
+      <li>🎯 Próximo reto: crear un juego en Roblox Studio</li>
+    </ul>
+  </section>
+<!-- 🧠 TRIVIA DE ROBLOX -->
+<section id="trivia-section" style="text-align:center;">
+  <h2>🧠 Trivia Roblox Challenge</h2>
+  <p>¿Cuánto sabés sobre Roblox? ¡Poné a prueba tus conocimientos y ganá logros! 🏆</p>
+
+  <div id="barra-progreso" style="
+    width: 80%;
+    height: 15px;
+    background: #ccc;
+    border-radius: 8px;
+    margin: 15px auto;
+    overflow: hidden;">
+    <div id="progreso" style="
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #1e88e5, #42a5f5);
+      transition: width 0.4s ease;"></div>
+  </div>
+
+  <div id="pregunta" style="font-weight:bold; font-size:20px; margin-bottom:10px;"></div>
+  <div id="opciones" style="margin-bottom:15px;"></div>
+  <p id="resultado" style="font-weight:bold;"></p>
+
+  <button id="siguiente" style="display:none; margin:10px; padding:8px 15px; border-radius:6px; background:#1e88e5; color:white; border:none; cursor:pointer;">Siguiente ➡️</button>
+  <button id="reiniciar" style="display:none; margin:10px; padding:8px 15px; border-radius:6px; background:#e53935; color:white; border:none; cursor:pointer;">🔄 Reiniciar Trivia</button>
+
+  <p>Puntaje actual: <span id="puntaje">0</span> 🏅</p>
+</section>
+
+<!-- 🏅 LOGROS -->
+<section id="logros-section" style="text-align:left;">
+  <h2>🏅 Logros desbloqueados</h2>
+  <ul id="lista-logros"></ul>
+</section>
+
+
+<!-- 🏅 LOGROS -->
+<section id="logros-section">
+  <h2>🏅 Logros desbloqueados</h2>
+  <ul id="lista-logros"></ul>
+</section>
+    
+<!-- 🎮 MINI JUEGOS -->
+<section id="mini-juegos">
+  <h2>🎮 Mini Juegos Roblox</h2>
+  <p>¡Elegí un juego para divertirte y aprender lógica de programación! 👾</p>
+
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;">
+    <div style="background:#fff; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2); width:220px; padding:15px;">
+      <h3>🧠 Juego de Memoria</h3>
+      <p>Encontrá las parejas de imágenes Roblox.</p>
+      <button onclick="abrirJuego('memoria')">Jugar</button>
+    </div>
+
+    <div style="background:#fff; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2); width:220px; padding:15px;">
+      <h3>🖱️ Clicker de Puntos</h3>
+      <p>Hacé clic lo más rápido que puedas.</p>
+      <button onclick="abrirJuego('clicker')">Jugar</button>
+    </div>
+
+    <div style="background:#fff; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.2); width:220px; padding:15px;">
+      <h3>🧩 Mini Laberinto</h3>
+      <p>Mové al personaje con las flechas.</p>
+      <button onclick="abrirJuego('laberinto')">Jugar</button>
+    </div>
+  </div>
+</section>
+
+<!-- 🎮 MODAL PARA JUEGOS -->
+<div id="juegoModal" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:2000;">
+  <div id="juegoContenido" style="
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    width:90%;
+    max-width:600px;
+    min-height:400px;
+    position:relative;">
+    <span onclick="cerrarJuego()" style="
+      position:absolute;
+      top:10px;
+      right:20px;
+      cursor:pointer;
+      font-size:22px;
+      color:red;">✖</span>
+    <div id="juegoArea"></div>
+  </div>
+</div>
+
+
+  <!-- 🖼️ CARRUSEL WALLPAPERS -->
+  <section>
+    <h2>Mis Wallpapers Roblox</h2>
+    <div class="wall-carousel" id="wall-carousel">
+      <!-- Asegurate de tener estas imágenes en /wallpapers/ -->
+      <img src="wallpapers/wall1.jpg" alt="Wallpaper 1">
+      <img src="wallpapers/wall2.jpg" alt="Wallpaper 2">
+      <img src="wallpapers/wall3.jpg" alt="Wallpaper 3">
+      <img src="wallpapers/wall4.jpg" alt="Wallpaper 4">
+    </div>
+  </section>
+
+  <!-- 🌌 MODAL -->
+  <div id="wallModal" class="modal" aria-hidden="true">
+    <span class="close" onclick="closeModal()" aria-label="Cerrar">&times;</span>
+    <img class="modal-content" id="modalImg" src="" alt="Wallpaper ampliado">
+    <button class="prev" onclick="changeImage(-1)" aria-label="Anterior">⮜</button>
+    <button class="next" onclick="changeImage(1)" aria-label="Siguiente">⮞</button>
+  </div>
+
+  <!-- 📅 EVENTOS -->
+  <section>
+    <h2>Eventos Roblox</h2>
+    <p>🎉 10 de Marzo – Concurso de construcción</p>
+    <p>🔥 15 de Marzo – Batalla de amigos</p>
+  </section>
+
+  <!-- 🎲 BOTÓN SORPRESA -->
+  <section>
+    <h2>Dato sorpresa 🎁</h2>
+    <button id="sorpBtn" style="padding:10px 20px; border-radius:8px;">Ver sorpresa</button>
+    <p id="mensaje"></p>
+  </section>
+
+  <!-- 💌 CONTACTO -->
+  <section>
+    <h2>Contacto</h2>
+    <form id="contactForm">
+      <input name="nombre" placeholder="Tu nombre" required style="padding:8px; width:250px;"><br><br>
+      <textarea name="mensaje" placeholder="Tu mensaje" required style="padding:8px; width:250px; height:80px;"></textarea><br><br>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- 📊 CONTADOR -->
+  <section>
+    <p>Has visitado esta página <span id="visitas"></span> veces.</p>
+  </section>
+
+  <footer>© 2026 Hecho por Francesco con ayuda de papá 💙</footer>
+
+  <script>
+    // ✨ Animación fade-in al cargar
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+    });
+
+    // ✨ Transición suave sólo para enlaces internos .html
+    document.querySelectorAll('a[href$=".html"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const href = link.getAttribute('href');
+        document.body.style.opacity = 0;
+        setTimeout(() => window.location.href = href, 500);
+      });
+    });
+
+    // 🌀 Banner automático
+    let index = 0;
+    const slides = document.querySelectorAll('.banner-slide');
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 4000);
+
+    // 🌟 Hover en juegos
+    document.querySelectorAll('.juegos img').forEach(img => {
+      img.addEventListener('mouseover', () => img.style.transform = 'scale(1.08)');
+      img.addEventListener('mouseout', () => img.style.transform = 'scale(1)');
+    });
+
+    // 🎲 Botón sorpresa
+    const frases = [
+      "¿Sabías que Roblox se lanzó en 2006?",
+      "Roblox tiene más de 200 millones de jugadores activos.",
+      "¡Podés crear tus propios juegos con Roblox Studio!"
+    ];
+    document.getElementById('sorpBtn').addEventListener('click', () => {
+      const aleatoria = frases[Math.floor(Math.random()*frases.length)];
+      document.getElementById('mensaje').textContent = aleatoria;
+    });
+
+    // 📊 Contador de visitas
+    let visitas = localStorage.getItem('visitas') || 0;
+    visitas++;
+    localStorage.setItem('visitas', visitas);
+    document.getElementById('visitas').textContent = visitas;
+
+    // 🖼️ Modal Wallpapers (galería interactiva)
+    let currentIndex = 0;
+    const carousel = document.getElementById('wall-carousel');
+    const images = Array.from(carousel.querySelectorAll('img'));
+    const modal = document.getElementById('wallModal');
+    const modalImg = document.getElementById('modalImg');
+
+    images.forEach((img, idx) => {
+      img.addEventListener('click', () => {
+        openModal(idx);
+      });
+    });
+
+    function openModal(idx) {
+      currentIndex = idx;
+      modalImg.src = images[currentIndex].src;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function changeImage(dir) {
+      currentIndex = (currentIndex + dir + images.length) % images.length;
+      modalImg.src = images[currentIndex].src;
+    }
+
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') changeImage(-1);
+      if (e.key === 'ArrowRight') changeImage(1);
+    });
+
+    // 🎞️ Carrusel automático de wallpapers
+    let autoScroll = null;
+    function startAutoScroll(){
+      if(!carousel) return;
+      if(autoScroll) clearInterval(autoScroll);
+      autoScroll = setInterval(() => {
+        // Avanza 260 píxeles cada 3 segundos
+        carousel.scrollBy({ left: 260, behavior: 'smooth' });
+        // Si llega al final, vuelve al principio después de una pausa
+        if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 5) {
+          setTimeout(() => carousel.scrollTo({ left: 0, behavior: 'smooth' }), 1500);
+        }
+      }, 3000);
+    }
+    // Inicia auto-scroll (si hay imágenes)
+    if (images.length > 0) startAutoScroll();
+
+    // Pausar auto-scroll con el mouse
+    carousel.addEventListener('mouseover', () => clearInterval(autoScroll));
+    carousel.addEventListener('mouseout', () => startAutoScroll());
+
+    // 💬 Formulario de contacto (simulado)
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Mensaje enviado 😊');
+      e.target.reset();
+    });
+    // 🧠 TRIVIA DE ROBLOX
+const preguntas = [
+  { texto: "¿En qué año se lanzó Roblox?", opciones: ["2004", "2006", "2008"], correcta: "2006" },
+  { texto: "¿Qué se usa para crear juegos en Roblox?", opciones: ["Roblox Studio", "Roblox Maker", "GameBuilder"], correcta: "Roblox Studio" },
+  { texto: "¿Qué moneda se usa en Roblox?", opciones: ["V-Bucks", "Robux", "Coins"], correcta: "Robux" },
+  { texto: "¿Qué tipo de juegos se pueden crear en Roblox?", opciones: ["Solo carreras", "De todo tipo", "Solo disparos"], correcta: "De todo tipo" },
+  { texto: "¿Quién creó Roblox?", opciones: ["David Baszucki", "Elon Musk", "Bill Gates"], correcta: "David Baszucki" },
+  { texto: "¿Cómo se llama la plataforma para jugar Roblox?", opciones: ["Roblox Player", "Roblox Engine", "Roblox PlayZone"], correcta: "Roblox Player" },
+  { texto: "¿Qué podés hacer con Robux?", opciones: ["Comprar ropa, objetos o pases VIP", "Hackear el juego", "Nada"], correcta: "Comprar ropa, objetos o pases VIP" },
+  { texto: "¿Cómo se llama el editor donde se programan los juegos?", opciones: ["Roblox Studio", "Roblox Editor", "Roblox Builder"], correcta: "Roblox Studio" },
+  { texto: "¿Qué lenguaje usa Roblox Studio?", opciones: ["Lua", "Python", "Java"], correcta: "Lua" },
+  { texto: "¿Qué representa tu avatar?", opciones: ["Tu personaje en el juego", "Un bot automático", "Un NPC aleatorio"], correcta: "Tu personaje en el juego" }
+];
+
+let indice = 0;
+let puntaje = parseInt(localStorage.getItem('puntaje')) || 0;
+document.getElementById('puntaje').textContent = puntaje;
+
+const barra = document.getElementById('progreso');
+const total = preguntas.length;
+
+function actualizarBarra() {
+  barra.style.width = ((indice / total) * 100) + "%";
+}
+
+function mostrarPregunta() {
+  actualizarBarra();
+  const pregunta = preguntas[indice];
+  document.getElementById('pregunta').textContent = pregunta.texto;
+  const opcionesDiv = document.getElementById('opciones');
+  opcionesDiv.innerHTML = "";
+  pregunta.opciones.forEach(op => {
+    const btn = document.createElement('button');
+    btn.textContent = op;
+    btn.style.margin = "5px";
+    btn.style.padding = "8px 15px";
+    btn.style.borderRadius = "6px";
+    btn.style.border = "none";
+    btn.style.background = "#90caf9";
+    btn.style.cursor = "pointer";
+    btn.onmouseover = () => btn.style.background = "#64b5f6";
+    btn.onmouseout = () => btn.style.background = "#90caf9";
+    btn.onclick = () => verificarRespuesta(op, btn);
+    opcionesDiv.appendChild(btn);
+  });
+}
+
+function verificarRespuesta(opcion, boton) {
+  const pregunta = preguntas[indice];
+  const resultado = document.getElementById('resultado');
+  const siguiente = document.getElementById('siguiente');
+
+  const botones = document.querySelectorAll('#opciones button');
+  botones.forEach(b => b.disabled = true);
+
+  if (opcion === pregunta.correcta) {
+    resultado.textContent = "✅ ¡Correcto!";
+    resultado.style.color = "green";
+    boton.style.background = "#43a047";
+    puntaje += 10;
+    localStorage.setItem('puntaje', puntaje);
+    desbloquearLogro("Cerebro Roblox 🧠");
+  } else {
+    resultado.textContent = "❌ Incorrecto. Era: " + pregunta.correcta;
+    resultado.style.color = "red";
+    boton.style.background = "#e53935";
+  }
+
+  document.getElementById('puntaje').textContent = puntaje;
+  siguiente.style.display = "inline-block";
+}
+
+document.getElementById('siguiente').onclick = () => {
+  indice++;
+  if (indice < preguntas.length) {
+    document.getElementById('resultado').textContent = "";
+    document.getElementById('siguiente').style.display = "none";
+    mostrarPregunta();
+  } else {
+    finalizarTrivia();
+  }
+};
+
+function finalizarTrivia() {
+  document.getElementById('pregunta').textContent = "🎉 ¡Terminaste la trivia!";
+  document.getElementById('opciones').innerHTML = "";
+  document.getElementById('resultado').textContent = "Tu puntaje final: " + puntaje + " 🏆";
+  document.getElementById('siguiente').style.display = "none";
+  document.getElementById('reiniciar').style.display = "inline-block";
+  desbloquearLogro("Maestro de Roblox 🏅");
+  barra.style.width = "100%";
+}
+
+// 🔁 Reiniciar trivia
+document.getElementById('reiniciar').onclick = () => {
+  indice = 0;
+  puntaje = 0;
+  localStorage.setItem('puntaje', 0);
+  document.getElementById('puntaje').textContent = 0;
+  document.getElementById('resultado').textContent = "";
+  document.getElementById('reiniciar').style.display = "none";
+  document.getElementById('siguiente').style.display = "none";
+  mostrarPregunta();
+  barra.style.width = "0%";
+};
+
+// 🏅 Logros
+const logrosGuardados = JSON.parse(localStorage.getItem('logros')) || [];
+const listaLogros = document.getElementById('lista-logros');
+
+function desbloquearLogro(nombre) {
+  if (!logrosGuardados.includes(nombre)) {
+    logrosGuardados.push(nombre);
+    localStorage.setItem('logros', JSON.stringify(logrosGuardados));
+    actualizarLogros();
+  }
+}
+
+function actualizarLogros() {
+  listaLogros.innerHTML = "";
+  logrosGuardados.forEach(l => {
+    const li = document.createElement('li');
+    li.textContent = "🏅 " + l;
+    listaLogros.appendChild(li);
+  });
+}
+
+// Mostrar logros y primera pregunta
+actualizarLogros();
+mostrarPregunta();
+      
+// 🎮 CONTROL DE MINI JUEGOS
+const modalJuego = document.getElementById('juegoModal');
+const areaJuego = document.getElementById('juegoArea');
+
+function abrirJuego(tipo) {
+  modalJuego.style.display = 'flex';
+  areaJuego.innerHTML = ""; // limpiar contenido
+
+  if (tipo === 'memoria') iniciarMemoria();
+  else if (tipo === 'clicker') iniciarClicker();
+  else if (tipo === 'laberinto') iniciarLaberinto();
+}
+
+function cerrarJuego() {
+  modalJuego.style.display = 'none';
+  areaJuego.innerHTML = "";
+}
+
+// 🧠 JUEGO DE MEMORIA ROBLOX
+function iniciarMemoria() {
+  const imagenes = [
+    "🧍", "🧍", "🎮", "🎮", "💰", "💰", "👕", "👕", "⚙️", "⚙️", "🧱", "🧱"
+  ].sort(() => Math.random() - 0.5);
+
+  areaJuego.innerHTML = `
+    <h3>🧠 Juego de Memoria</h3>
+    <p>Encontrá todas las parejas Roblox.</p>
+    <div id="tablero" style="
+      display:grid;
+      grid-template-columns: repeat(4, 80px);
+      gap:10px;
+      justify-content:center;
+      margin-top:15px;">
+    </div>
+    <p id="estado"></p>
+  `;
+
+  const tablero = document.getElementById('tablero');
+  imagenes.forEach((img, i) => {
+    const carta = document.createElement('div');
+    carta.textContent = "❓";
+    carta.dataset.valor = img;
+    carta.style.cssText = `
+      width:80px; height:80px;
+      background:#90caf9;
+      display:flex; align-items:center; justify-content:center;
+      font-size:30px; border-radius:10px;
+      cursor:pointer; transition:0.3s;
+    `;
+    carta.onclick = voltearCarta;
+    tablero.appendChild(carta);
+  });
+
+  let seleccionadas = [];
+  let pares = 0;
+
+  function voltearCarta() {
+    if (seleccionadas.length < 2 && this.textContent === "❓") {
+      this.textContent = this.dataset.valor;
+      seleccionadas.push(this);
+    }
+
+    if (seleccionadas.length === 2) {
+      setTimeout(() => {
+        if (seleccionadas[0].dataset.valor === seleccionadas[1].dataset.valor) {
+          seleccionadas.forEach(c => c.style.background = "#66bb6a");
+          pares++;
+          if (pares === imagenes.length / 2) {
+            document.getElementById('estado').textContent = "🎉 ¡Ganaste!";
+            desbloquearLogro("Memoria Roblox 🧠");
+          }
+        } else {
+          seleccionadas.forEach(c => c.textContent = "❓");
+        }
+        seleccionadas = [];
+      }, 700);
+    }
+  }
+}
+      
+  </script>
+</body>
+</html>

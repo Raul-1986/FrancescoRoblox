@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🎮 Gameplays de Roblox</title>
+  <style>
+    /* ✨ Transición entre páginas */
+    body {
+      background-color: #f0faff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    body.fade-in { opacity: 1; }
+
+    h1 {
+      color: #1e88e5;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    iframe {
+      width: 80%;
+      height: 450px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      margin-top: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      margin-top: 15px;
+    }
+
+    section {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin: 30px auto;
+      max-width: 800px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    section h2 {
+      color: #1e88e5;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: #1e88e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #1565c0;
+    }
+  </style>
+
+  <script>
+    // 🌀 Efecto de aparición al cargar
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+    });
+
+    // ✨ Transición suave al volver al inicio
+    function volverInicio() {
+      document.body.style.opacity = 0;
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 500);
+    }
+  </script>
+</head>
+<body>
+  <h1>🎮 Gameplays de Roblox</h1>
+
+  <iframe 
+    src="https://www.youtube.com/embed/videoseries?list=PL3WEZ2JFt2SXw_oZiYM6TrAndfBPioKvf&autoplay=1"
+    title="Lista de reproducción de Roblox" 
+    allowfullscreen>
+  </iframe>
+
+  <p>Una colección de mis gameplays favoritos de Roblox 🌍<br>
+  ¡Mirá cómo juego y aprendo en el mundo de Roblox!</p>
+
+  <!-- 🧠 CONSEJOS Y TRUCOS -->
+  <section>
+    <h2>🧠 Consejos y Trucos de Roblox</h2>
+    <ul>
+      <li>💰 Jugá juegos con misiones diarias para ganar Robux o recompensas.</li>
+      <li>🛠️ Usá Roblox Studio para crear tus propios mundos y practicar scripting.</li>
+      <li>👕 Personalizá tu avatar para destacar en los servidores multijugador.</li>
+      <li>🔒 No compartas contraseñas, ni descargues “hacks” falsos de Robux.</li>
+      <li>🤝 Participá en juegos cooperativos: se gana más experiencia en equipo.</li>
+    </ul>
+  </section>
+
+  <button onclick="volverInicio()">🏠 Volver al inicio</button>
+</body>
+</html>
